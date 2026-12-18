@@ -1,0 +1,1 @@
+# savdoPOS.uz-olmasbekning-chala-ish-majburlab-domla-qoydstrdi
