@@ -1,0 +1,36 @@
+SavdoPOS — SERVERGA (VPS) QO'YISH
+=================================
+Kerak: Ubuntu 22.04/24.04 VPS (1 GB RAM yetadi), domen (masalan pos.mening-dokonim.uz),
+domenning A yozuvi VPS IP manziliga qaratilgan bo'lsin.
+Nega HTTPS shart: parollar va cookie ochiq internetda shifrlanmagan yurmasligi uchun.
+
+VARIANT A — DOCKER (eng oson, tavsiya)
+1. VPS'ga ulaning:            ssh root@SERVER-IP
+2. Docker o'rnating:          curl -fsSL https://get.docker.com | sh
+3. Zipni yuklang (kompyuteringizdan):
+      scp SavdoPOS-server.zip root@SERVER-IP:/root/
+   Serverda:                  apt install -y unzip && unzip SavdoPOS-server.zip && cd SavdoPOS
+4. deploy/docker-compose.yml va deploy/Caddyfile ichidagi "pos.sizning-domen.uz" ni
+   o'z domeningizga almashtiring.
+5. Ishga tushiring:           cd deploy && docker compose up -d --build
+6. Brauzerda https://domeningiz oching -> birinchi kirishda administrator yaratiladi.
+Yangilash:  yangi fayllarni yuklab, "docker compose up -d --build".
+Loglar:     docker compose logs -f savdopos
+
+VARIANT B — DOCKER'SIZ (systemd)
+1. apt install -y nodejs unzip   (Node 18+ bo'lishi kerak; eski bo'lsa nodesource'dan o'rnating)
+2. mkdir /opt/savdopos && unzip SavdoPOS-server.zip -d /tmp && cp -r /tmp/SavdoPOS/* /opt/savdopos/
+3. useradd -r savdopos && chown -R savdopos /opt/savdopos
+4. /opt/savdopos/.env ga: PUBLIC_URL=https://domeningiz  (HOST=127.0.0.1 qoldiring)
+5. cp deploy/savdopos.service /etc/systemd/system/ && systemctl enable --now savdopos
+6. HTTPS uchun Caddy: apt install -y caddy, deploy/Caddyfile ni /etc/caddy/Caddyfile ga qo'ying,
+   "systemctl reload caddy".
+
+XAVFSIZLIK
+- Akauntlar "/data/accounts" papkasida (Docker volume ichida) — data.json bilan birga zaxiralang.
+- Firewall: faqat 22, 80, 443 ochiq bo'lsin (ufw allow 22,80,443/tcp && ufw enable).
+- Administrator parolini kuchli qo'ying (login urinishlari serverda cheklangan).
+- Zaxira: ma'lumot Docker volume'da (data.json). Dastur ichidagi "Zaxira nusxa"ni
+  muntazam yuklab turing yoki:  docker cp $(docker compose ps -q savdopos):/data/data.json ./zaxira.json
+- Gmail tasdiqlash havolalari PUBLIC_URL bilan yasaladi — to'g'ri domen yozilganiga ishonch hosil qiling.
+- Google bilan kirish: Google Console'da "Ruxsat etilgan manzil" ga https://domeningiz ni qo'shing.

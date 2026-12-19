@@ -1,0 +1,33 @@
+# Ishga tushirish:  docker compose up -d --build
+# Compose fayli shu papkada (deploy/) turadi; kod bitta papka yuqorida.
+services:
+  savdopos:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"   # faqat serverning o'zidan (Caddy orqali HTTPS bilan chiqadi)
+    environment:
+      PUBLIC_URL: "https://pos.sizning-domen.uz"
+      ALLOW_ORIGIN: "https://pos.sizning-domen.uz"
+      # Kerak bo'lsa qo'shing:
+      # SMTP_USER: "siz@gmail.com"
+      # SMTP_PASS: "ilova-paroli"
+      # MAIL_TO: "siz@gmail.com"
+      # ANTHROPIC_API_KEY: ""
+      # GOOGLE_CLIENT_ID: ""
+    volumes:
+      - savdopos-data:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [savdopos]
+    network_mode: host
+volumes:
+  savdopos-data:
+  caddy-data:

@@ -1,0 +1,16 @@
+{
+  "_izoh": "active:false = BLOKLANGAN (kira olmaydi). Faylni o'chirsangiz akaunt butunlay o'chadi. pending:true = hali tasdiqlanmagan ariza. Parolni almashtirish uchun \"password\": \"yangi-parol\" qatorini qo'shing — server uni xeshlab, shu qatorni o'zi olib tashlaydi.",
+  "id": 1,
+  "name": "abdullayev umrbek",
+  "login": "abdullayevumrbek757@gmail.com",
+  "email": "abdullayevumrbek757@gmail.com",
+  "phone": "",
+  "role": "menejer",
+  "salt": "0470e47f11e8dba0b020bd238e955d5a",
+  "hash": "78fbe8ef9dd261332dd720d32d46f54f66d031ad65ba4d248d87cc5f2ef0cb69a5a0277d2478da2d4b4a889e8bedd6757d7fb3500b772eb2f2360725ef6f8532",
+  "active": true,
+  "pending": false,
+  "picture": "",
+  "createdTs": 1797672703477,
+  "secret": "2022b1c708d2e22e486daabaa0a69bbddd5ac93cdeb5324f"
+}

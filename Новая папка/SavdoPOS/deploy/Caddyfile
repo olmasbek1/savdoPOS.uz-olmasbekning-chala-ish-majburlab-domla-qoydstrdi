@@ -1,0 +1,5 @@
+# pos.sizning-domen.uz ni o'z domeningizga almashtiring (A yozuvi server IP siga qaratilgan bo'lsin).
+# HTTPS sertifikatni Caddy o'zi bepul oladi va yangilaydi.
+pos.sizning-domen.uz {
+  reverse_proxy 127.0.0.1:8787
+}

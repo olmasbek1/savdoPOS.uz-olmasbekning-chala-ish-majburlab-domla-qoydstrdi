@@ -1,0 +1,15 @@
+# Docker'siz variant (Ubuntu/Debian): /etc/systemd/system/savdopos.service
+[Unit]
+Description=SavdoPOS
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/savdopos
+ExecStart=/usr/bin/node backend/app.js
+Environment=SAVDOPOS_NO_OPEN=1
+Restart=always
+RestartSec=3
+User=savdopos
+
+[Install]
+WantedBy=multi-user.target
